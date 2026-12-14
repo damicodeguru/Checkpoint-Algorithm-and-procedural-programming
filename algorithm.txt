@@ -1,0 +1,56 @@
+================ PROBLEM 1 =================
+Sum of all distinct elements in two sets
+
+ALGORITHM Sum_Distinct
+VAR
+  set1 : ARRAY[0..9] OF INTEGER;
+  set2 : ARRAY[0..9] OF INTEGER;
+  i, j : INTEGER;
+  sum : INTEGER;
+  found : BOOLEAN;
+BEGIN
+  sum := 0;
+
+  // Add all elements from set1
+  FOR i FROM 0 TO 9 DO
+    sum := sum + set1[i];
+  END_FOR
+
+  // Add elements from set2 only if not in set1
+  FOR i FROM 0 TO 9 DO
+    found := FALSE;
+    FOR j FROM 0 TO 9 DO
+      IF (set2[i] = set1[j]) THEN
+        found := TRUE;
+      END_IF
+    END_FOR
+    IF (found = FALSE) THEN
+      sum := sum + set2[i];
+    END_IF
+  END_FOR
+
+  Write("Sum of distinct elements = ", sum);
+END
+
+================ PROBLEM 2 =================
+Dot Product of two vectors
+
+PROCEDURE dot_product(VAR p : INTEGER, v1 : ARRAY[0..2] OF INTEGER, v2 : ARRAY[0..2] OF INTEGER)
+VAR
+  i : INTEGER;
+BEGIN
+  p := 0;
+  FOR i FROM 0 TO 2 DO
+    p := p + (v1[i] * v2[i]);
+  END_FOR
+END
+
+ALGORITHM Dot_Product_Main
+VAR
+  v1 : ARRAY[0..2] OF INTEGER;
+  v2 : ARRAY[0..2] OF INTEGER;
+  p : INTEGER;
+BEGIN
+  CALL dot_product(p, v1, v2);
+  Write("Dot product = ", p);
+END
